@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Phoenix Rising Infrastructure — Building America's Critical Mineral Future. Founder & Principal Investigator Victoria Caprice Johnson. Platinum group metals, rare earth elements, and field evidence intelligence." />
+<link rel="icon" href="data:," />
+<title>Phoenix Rising Infrastructure — Building America's Critical Mineral Future</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f5f0; --surface:#ffffff; --surface2:#efeae0;
+    --text:#1a1610; --muted:#5d5546; --faint:#8a8172;
+    --border:#ddd5c4; --border-strong:#c4b998;
+    --gold:#8a6d14; --gold-bright:#c9a227; --copper:#9a5a24; --ember:#a8322a; --steel:#35648a;
+    --gold-soft:#f3e9c8; --ember-soft:#f9e3e0; --steel-soft:#e2ecf4;
+    --hero-bg:#0e0c09; --hero-text:#f3ede0; --hero-muted:#cbbfa3;
+    --radius:14px;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e0c09; --surface:#1a1712; --surface2:#221e17;
+      --text:#f3ede0; --muted:#c4b998; --faint:#9a8f78;
+      --border:#383224; --border-strong:#554c36;
+      --gold:#e3bc45; --gold-bright:#c9a227; --copper:#d08a4a; --ember:#e07a6e; --steel:#7fb0d6;
+      --gold-soft:#2e2812; --ember-soft:#331a17; --steel-soft:#16222e;
+      color-scheme: dark;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none !important} }
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:var(--gold)}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea{ min-height:44px }
+  .wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+  .display{font-family:"Cinzel",serif;letter-spacing:.01em}
+  .mono{font-family:"IBM Plex Mono",monospace}
+  .label{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:500}
+
+  /* top nav */
+  .topnav{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--bg) 92%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  .topnav-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.55rem 0}
+  .topnav .brandline{font-family:"Cinzel",serif;font-weight:700;font-size:.92rem;letter-spacing:.06em;color:var(--text);text-decoration:none;white-space:nowrap}
+  .topnav .brandline span{color:var(--gold)}
+  .topnav nav{display:flex;gap:.25rem;flex-wrap:wrap;justify-content:flex-end}
+  .topnav nav a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:500;padding:.55rem .65rem;border-radius:8px}
+  .topnav nav a:hover{color:var(--text);background:var(--surface2)}
+  @media (max-width:720px){
+    .topnav-inner{flex-direction:column;align-items:flex-start;gap:.15rem;padding:.6rem 0 .5rem}
+    .topnav nav{justify-content:flex-start;flex-wrap:wrap;gap:.1rem;margin-left:-.45rem}
+    .topnav nav a{padding:.5rem .45rem;font-size:.88rem;min-height:40px;display:inline-flex;align-items:center}
+    .topnav .brandline{font-size:.84rem}
+  }
+
+  /* hero */
+  .hero{background:var(--hero-bg);color:var(--hero-text);border-bottom:3px solid var(--gold-bright)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center;padding:2.75rem 0 3rem}
+  @media (max-width:860px){ .hero-grid{grid-template-columns:1fr;padding-top:1.5rem} }
+  .hero h1{font-family:"Cinzel",serif;font-size:clamp(2rem,5.2vw,3.4rem);line-height:1.08;margin:.6rem 0 1rem;font-weight:700}
+  .hero h1 em{font-style:normal;color:var(--gold-bright)}
+  .hero .lede{font-size:1.12rem;color:var(--hero-muted);max-width:34rem;margin:0 0 1.25rem}
+  .hero .founder{border-left:3px solid var(--ember);padding:.35rem 0 .35rem 1rem;margin:1.25rem 0 1.5rem}
+  .hero .founder strong{color:#fff}
+  .hero-img{border:1px solid #554c36;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+  .hero-img img{width:100%;height:auto;display:block}
+  .cta-row{display:flex;flex-wrap:wrap;gap:.65rem}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.7rem 1.15rem;border-radius:10px;font-weight:600;font-size:.98rem;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit}
+  .btn-gold{background:var(--gold-bright);color:#1a1405;border-color:var(--gold-bright)}
+  .btn-gold:hover{background:#dcb63e}
+  .btn-ghost{background:transparent;color:var(--hero-text);border-color:#6b6046}
+  .btn-ghost:hover{border-color:var(--gold-bright);color:#fff}
+  .btn-dark{background:var(--text);color:var(--bg);border-color:var(--text)}
+  .btn-outline{background:transparent;color:var(--text);border-color:var(--border-strong)}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #383224}
+  @media (max-width:860px){ .facts{grid-template-columns:1fr 1fr} }
+  .fact{padding:1.1rem 1rem 1.25rem;border-right:1px solid #2c271c}
+  .fact:last-child{border-right:0}
+  .fact b{display:block;font-family:"Cinzel",serif;font-size:1.35rem;color:var(--gold-bright);line-height:1.1}
+  .fact span{font-size:.86rem;color:var(--hero-muted)}
+
+  section.block{padding:3.5rem 0}
+  section.block.alt{background:var(--surface2)}
+  h2{font-family:"Cinzel",serif;font-size:clamp(1.55rem,3.4vw,2.15rem);line-height:1.15;margin:.5rem 0 .75rem}
+  h3{font-size:1.08rem;margin:0 0 .4rem}
+  .intro{color:var(--muted);max-width:44rem;margin:0 0 1.75rem}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:2.25rem;align-items:start}
+  @media (max-width:860px){ .two-col{grid-template-columns:1fr} }
+  .photo{border-radius:var(--radius);overflow:hidden;border:1px solid var(--border)}
+  .photo img{width:100%;height:100%;object-fit:cover}
+  .photo figcaption{font-size:.84rem;color:var(--muted);padding:.6rem .85rem;background:var(--surface);border-top:1px solid var(--border)}
+  figure{margin:0}
+
+  /* minerals tabs */
+  .tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem}
+  .tab{border:1px solid var(--border-strong);background:var(--surface);color:var(--text);border-radius:999px;padding:.6rem 1rem;font-weight:600;font-size:.94rem;cursor:pointer;font-family:inherit;min-height:44px}
+  .tab[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+  .mineral-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;display:grid;grid-template-columns:.9fr 1.1fr;gap:1.75rem}
+  @media (max-width:760px){ .mineral-panel{grid-template-columns:1fr} }
+  .mineral-panel .big{font-family:"Cinzel",serif;font-size:1.6rem;line-height:1.2;margin:.4rem 0}
+  .chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.9rem}
+  .chip{font-family:"IBM Plex Mono",monospace;font-size:.78rem;border:1px solid var(--border-strong);border-radius:999px;padding:.35rem .65rem;color:var(--muted)}
+  .use-list{list-style:none;margin:0;padding:0}
+  .use-list li{padding:.7rem 0;border-bottom:1px solid var(--border)}
+  .use-list li:last-child{border-bottom:0}
+  .use-list b{display:block}
+
+  /* pipeline */
+  .pipe{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-bottom:1rem}
+  @media (max-width:760px){ .pipe{grid-template-columns:1fr 1fr} }
+  @media (max-width:480px){ .pipe{grid-template-columns:1fr} }
+  .step{text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;cursor:pointer;font-family:inherit;color:var(--text);min-height:44px}
+  .step .n{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--gold);letter-spacing:.12em}
+  .step .t{display:block;font-weight:700;margin-top:.3rem;line-height:1.3}
+  .step[aria-pressed="true"]{border-color:var(--gold-bright);box-shadow:inset 0 0 0 1px var(--gold-bright);background:var(--gold-soft)}
+  .pipe-detail{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--gold-bright);border-radius:10px;padding:1.25rem 1.4rem}
+  .pipe-detail p{margin:.35rem 0 0;color:var(--muted)}
+
+  /* projects */
+  .filter-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem;align-items:center}
+  .filter-row .count{margin-left:auto;font-size:.9rem;color:var(--muted)}
+  .proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  @media (max-width:760px){ .proj-grid{grid-template-columns:1fr} }
+  .proj{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.35rem}
+  .proj p{color:var(--muted);margin:.45rem 0 0}
+  .badge{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;padding:.28rem .6rem;border-radius:999px;margin-left:.5rem;vertical-align:middle}
+  .badge.dev{background:var(--steel-soft);color:var(--steel);border:1px solid var(--steel)}
+  .badge.concept{background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold)}
+  .proj[hidden]{display:none}
+
+  /* protocol */
+  .proto-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+  @media (max-width:860px){ .proto-grid{grid-template-columns:1fr} }
+  .proto{background:var(--hero-bg);color:var(--hero-text);border-radius:var(--radius);padding:1.5rem;border-top:3px solid var(--gold-bright)}
+  .proto:nth-child(2){border-top-color:var(--copper)}
+  .proto:nth-child(3){border-top-color:#c8453c}
+  .proto h3{font-family:"Cinzel",serif;font-size:1.15rem;color:#fff}
+  .proto p{color:var(--hero-muted);margin:0}
+
+
+  .roadmap{columns:2;column-gap:2.5rem;margin:0;padding-left:1.2rem}
+  @media (max-width:760px){ .roadmap{columns:1} }
+  .roadmap li{margin-bottom:.55rem;break-inside:avoid}
+  .pathways{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+  .pathway{border:1px solid var(--border-strong);background:var(--surface);border-radius:10px;padding:.7rem 1rem;font-weight:600}
+  .pathway small{display:block;font-weight:400;color:var(--muted)}
+
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:2.25rem;align-items:start}
+  @media (max-width:860px){ .contact-grid{grid-template-columns:1fr} }
+  form{display:grid;gap:.9rem}
+  label{font-weight:600;font-size:.92rem;display:block;margin-bottom:.3rem}
+  input,select,textarea{width:100%;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);border-radius:10px;padding:.7rem .85rem;font:inherit;font-size:1rem}
+  textarea{min-height:120px;resize:vertical}
+  .form-note{font-size:.88rem;color:var(--muted);margin:0}
+  .status{font-size:.94rem;font-weight:600;min-height:1.4em}
+  .status.ok{color:var(--steel)}
+  footer{border-top:1px solid var(--border);padding:2rem 0 2.5rem;color:var(--muted);font-size:.9rem}
+  footer .cols{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;justify-content:space-between}
+  /* specimen gallery */
+  .spec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+  @media (max-width:860px){ .spec-grid{grid-template-columns:1fr 1fr} }
+  @media (max-width:560px){ .spec-grid{grid-template-columns:1fr} }
+  .spec{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+  .spec img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#000}
+  .spec-body{padding:1rem 1.1rem 1.15rem}
+  .spec-id{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.1em;color:var(--gold);font-weight:500}
+  .spec-body p{color:var(--muted);margin:.45rem 0 .85rem;font-size:.95rem}
+  .spec-meta{border-top:1px solid var(--border);padding-top:.7rem;margin:0;display:grid;gap:.3rem;font-size:.88rem}
+  .spec-meta div{display:flex;justify-content:space-between;gap:1rem}
+  .spec-meta dt{color:var(--muted)}
+  .spec-meta dd{margin:0;font-weight:600;text-align:right}
+
+  /* field context — outcrops */
+  .field-sub{font-family:"Cinzel",serif;font-size:1.25rem;margin:0 0 .5rem}
+  .field-note{color:var(--muted);max-width:44rem;margin:0 0 1.25rem}
+  .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2.25rem}
+  @media (max-width:560px){ .field-grid{grid-template-columns:1fr} }
+  .field-grid .spec img{aspect-ratio:16/10}
+  .skip-link{position:absolute;left:1rem;top:0;z-index:30;padding:.7rem 1rem;background:var(--bg);color:var(--text);transform:translateY(-110%)}
+  .skip-link:focus{transform:none}
+  :focus-visible{outline:2px solid currentColor;outline-offset:4px}
+  .block,#top{scroll-margin-top:6rem}
+  @media (max-width:860px){.block,#top{scroll-margin-top:9rem}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#top">Skip to main content</a>
+
+<header class="topnav">
+  <div class="wrap topnav-inner">
+    <a class="brandline" href="#top">PHOENIX RISING <span>INFRASTRUCTURE</span></a>
+    <nav aria-label="Site">
+      <a href="#mission">Mission</a>
+      <a href="#minerals">Minerals</a>
+      <a href="#specimens">Specimens</a>
+      <a href="#pipeline">Pipeline</a>
+      <a href="#projects">Projects</a>
+      <a href="#founder">Founder</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<main>
+<div class="hero" id="top" tabindex="-1">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="label" style="color:var(--gold-bright)">Phoenix Rising Infrastructure™ · PRI</p>
+        <h1>Victoria C. Johnson<br><em>Critical Mineral Intelligence</em></h1>
+        <p class="lede">America needs its own platinum group metals, rare earth elements, and precious metals — documented, validated, and ready to defend. PRI starts where every real discovery starts: in the field, with evidence.</p>
+        <div class="founder">
+          <p style="margin:0"><strong>Victoria Caprice Johnson (Anarkhi)</strong><br>
+          <span style="color:var(--hero-muted)">Founder &amp; Principal Investigator — field prospecting, evidence intelligence, and HDP, the field data workflow PRI is developing.</span></p>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-gold" href="#projects">See what PRI is building</a>
+          <a class="btn btn-ghost" href="PRI-overview.txt" download>↓ Download one-page overview</a>
+          <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <figure class="hero-img">
+        <img src="assets/PRI_original_square_1024.png" alt="Phoenix Rising Infrastructure brand artwork: a phoenix-winged woman rising over crystalline, mineral-rich mountains under a starfield, with the gold wordmark Phoenix Rising Infrastructure and the tagline Building America’s Critical Mineral Future" />
+      </figure>
+    </div>
+    <div class="facts" aria-label="PRI at a glance">
+      <div class="fact"><b>2020</b><span>Field prospecting since June 2020 — six years in the field</span></div>
+      <div class="fact"><b>Field record</b><span>Photographs, observations and specimen documentation</span></div>
+      <div class="fact"><b>Governed</b><span>Evidence protocol for every record PRI keeps</span></div>
+      <div class="fact"><b>2026</b><span>PRI formalized in 2026</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- MISSION -->
+<section class="block" id="mission">
+  <div class="wrap">
+    <div style="max-width:46rem">
+      <p class="label">The mission</p>
+      <h2>Building a traceable record of critical mineral fieldwork</h2>
+      <p class="intro" style="margin-bottom:1rem">The United States depends on foreign supply for the platinum group metals, rare earth elements, and other critical minerals that defense, clean energy, medicine, and advanced manufacturing run on. PRI documents field observations for future evaluation.</p>
+      <p style="color:var(--muted)">PRI exists to close that gap: take six years of field prospecting — observations, photographs, samples, and records — and turn it into a governed, traceable evidence system that researchers, partners, and federal funders can actually evaluate. No inflated claims. No specimen counts padded for effect. Proof before prediction, every time.</p>
+      <p style="color:var(--muted)">PRI is early-stage and pre-seed, and it says so plainly. What it has today is the field record, the protocol that governs it, and a clear build plan. That honesty is the product.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MINERALS -->
+<section class="block alt" id="minerals">
+  <div class="wrap">
+    <p class="label">Focus minerals</p>
+    <h2>What PRI is looking for — and why it matters</h2>
+    <p class="intro">Pick a group to see what it is, where it’s used, and how PRI approaches it.</p>
+
+    <div class="tabs" role="group" aria-label="Mineral groups">
+      <button class="tab" aria-pressed="true" data-mineral="pgm">Platinum Group Metals</button>
+      <button class="tab" aria-pressed="false" data-mineral="ree">Rare Earth Elements</button>
+      <button class="tab" aria-pressed="false" data-mineral="gold">Gold &amp; Precious Metals</button>
+      <button class="tab" aria-pressed="false" data-mineral="critical">Critical Minerals</button>
+    </div>
+
+    <div class="mineral-panel" id="mineralPanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- FROM THE FIELD — SPECIMEN GALLERY -->
+<section class="block" id="specimens">
+  <div class="wrap">
+    <p class="label">From the Field · Specimen Gallery</p>
+    <h2>Real specimens, described as they appear</h2>
+    <p class="intro">These are PRI’s own collected specimens, photographed for the field record. A photograph shows what a specimen looks like — it is not proof of what a specimen contains. Every entry below is therefore described by appearance only: identification stays preliminary / unknown, and analytical evidence stays pending until laboratory work says otherwise. No collection locations, coordinates, or site details are published. For presentation, each specimen photograph is cropped tight and centered on a clean black background, with hands, surfaces, and other background objects removed — the specimens themselves are shown exactly as photographed.</p>
+
+    <h3 class="field-sub">Field context — outcrops</h3>
+    <p class="field-note">Outcrop photographs from PRI’s fieldwork, published as field context only. Each is described by what is visible in the frame — the rock and its surroundings — and nothing more: where they were taken is not identified.</p>
+    <div class="field-grid">
+      <article class="spec">
+        <img loading="lazy" src="assets/field-photo-01.jpg" alt="Field photograph: steep fractured reddish-brown rock face with large angular blocks, fallen boulders piled at its base and green brush alongside" />
+        <div class="spec-body">
+          <span class="spec-id">FIELD CONTEXT — OUTCROP</span>
+          <p>A steep, fractured rock face in reddish-brown tones, broken into large angular blocks with deep cracks running between them. Fallen boulders and rocky debris are piled at its base, and green brush and trees grow alongside it under a clear sky.</p>
+          <dl class="spec-meta">
+            <div><dt>Record type</dt><dd>Field context — outcrop</dd></div>
+            <div><dt>Location</dt><dd>Not published</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="spec">
+        <img loading="lazy" src="assets/field-photo-02.jpg" alt="Field photograph: large dark boulder with a rough wrinkled surface and patches of moss, surrounded by shrubs with pale leaves and reddish stems and trees behind" />
+        <div class="spec-body">
+          <span class="spec-id">FIELD CONTEXT — OUTCROP</span>
+          <p>A single large boulder with a rough, wrinkled dark grey-brown surface and small patches of moss, sitting among shrubs with pale silvery-green leaves and reddish stems, with dense green brush and tall trees behind it.</p>
+          <dl class="spec-meta">
+            <div><dt>Record type</dt><dd>Field context — outcrop</dd></div>
+            <div><dt>Location</dt><dd>Not published</dd></div>
+          </dl>
+        </div>
+      </article>
+    </div>
+
+    <h3 class="field-sub">Collected specimens</h3>
+    <div class="spec-grid">
+      <article class="spec">
+        <img loading="lazy" src="assets/field-photo-03.jpg" alt="Specimen photograph: rounded clusters of small sparkly pale crystals crusting over reddish-brown rock" />
+        <div class="spec-body">
+          <span class="spec-id">SPECIMEN OBSERVATION</span>
+          <p>Rounded, bumpy clusters of tiny sparkly crystals in pale cream and blush pink, crusting over a rough reddish-brown host rock with small pits and cavities.</p>
+          <dl class="spec-meta">
+            <div><dt>Identification</dt><dd>Preliminary / unknown</dd></div>
+            <div><dt>Analytical evidence</dt><dd>Pending</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="spec">
+        <img loading="lazy" src="assets/field-photo-04.jpg" alt="Close-up specimen photograph: rough surface mottled in burnt orange, tan, grey and white" />
+        <div class="spec-body">
+          <span class="spec-id">SPECIMEN OBSERVATION</span>
+          <p>An extreme close-up of a rough, crusty surface mottled in burnt orange, tan, grey and white, with a smooth, translucent band running along the upper edge.</p>
+          <dl class="spec-meta">
+            <div><dt>Identification</dt><dd>Preliminary / unknown</dd></div>
+            <div><dt>Analytical evidence</dt><dd>Pending</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="spec">
+        <img loading="lazy" src="assets/field-photo-05.jpg" alt="Specimen photograph: translucent white and cream crystal cluster with rust-brown speckling" />
+        <div class="spec-body">
+          <span class="spec-id">SPECIMEN OBSERVATION</span>
+          <p>A cluster of translucent, glassy white-to-cream crystals with amber and rust-brown speckling concentrated near the centre.</p>
+          <dl class="spec-meta">
+            <div><dt>Identification</dt><dd>Preliminary / unknown</dd></div>
+            <div><dt>Analytical evidence</dt><dd>Pending</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="spec">
+        <img loading="lazy" src="assets/field-photo-06.jpg" alt="Specimen photograph: flat slab with wavy bands of white, grey, tan and brown" />
+        <div class="spec-body">
+          <span class="spec-id">SPECIMEN OBSERVATION</span>
+          <p>A cut, flat-faced slab showing wavy, flowing bands of white, grey, tan and brown separated by thin dark seams, with one small open cavity near the lower edge.</p>
+          <dl class="spec-meta">
+            <div><dt>Identification</dt><dd>Preliminary / unknown</dd></div>
+            <div><dt>Analytical evidence</dt><dd>Pending</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="spec">
+        <img loading="lazy" src="assets/field-photo-07.jpg" alt="Specimen photograph: porous rock with orange-rust staining and pale grey-green patches" />
+        <div class="spec-body">
+          <span class="spec-id">SPECIMEN OBSERVATION</span>
+          <p>A porous, heavily weathered rock with vivid orange-rust staining, pale grey-green patches and scattered small dark flecks across a rough, pitted surface.</p>
+          <dl class="spec-meta">
+            <div><dt>Identification</dt><dd>Preliminary / unknown</dd></div>
+            <div><dt>Analytical evidence</dt><dd>Pending</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="spec">
+        <img loading="lazy" src="assets/field-photo-08.jpg" alt="Specimen photograph: pale green-grey translucent crystalline mass with a cracked surface" />
+        <div class="spec-body">
+          <span class="spec-id">SPECIMEN OBSERVATION</span>
+          <p>A pale green-grey translucent crystalline mass with a cracked, fractured surface and patches of tan-brown weathering along its edges.</p>
+          <dl class="spec-meta">
+            <div><dt>Identification</dt><dd>Preliminary / unknown</dd></div>
+            <div><dt>Analytical evidence</dt><dd>Pending</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="spec">
+        <img loading="lazy" src="assets/field-photo-09.jpg" alt="Specimen photograph: rough chunk with a crumpled black and silvery-grey surface and tan-brown edges" />
+        <div class="spec-body">
+          <span class="spec-id">SPECIMEN OBSERVATION</span>
+          <p>A rough, chunky specimen with a crumpled, wrinkled surface in black and silvery-grey, bright reflective patches catching the light, and tan-brown weathered edges. Photographed against a dark background.</p>
+          <dl class="spec-meta">
+            <div><dt>Identification</dt><dd>Preliminary / unknown</dd></div>
+            <div><dt>Analytical evidence</dt><dd>Pending</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="spec">
+        <img loading="lazy" src="assets/field-photo-10.jpg" alt="Close-up specimen photograph: densely sparkly surface glittering in white, blue, purple and black" />
+        <div class="spec-body">
+          <span class="spec-id">SPECIMEN OBSERVATION</span>
+          <p>An extreme close-up filling the frame with thousands of tiny glittering points in white, pale blue, purple and black, giving the surface a densely sparkly, iridescent appearance.</p>
+          <dl class="spec-meta">
+            <div><dt>Identification</dt><dd>Preliminary / unknown</dd></div>
+            <div><dt>Analytical evidence</dt><dd>Pending</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="spec">
+        <img loading="lazy" src="assets/field-photo-11.jpg" alt="Specimen photograph: irregular pitted lump mottled in grey, black and orange-tan, centered on a black background" />
+        <div class="spec-body">
+          <span class="spec-id">SPECIMEN OBSERVATION</span>
+          <p>An irregular, flattened lump with a rough, pitted surface mottled in grey, black and orange-tan, dotted with tiny sparkly grains and one small open hole.</p>
+          <dl class="spec-meta">
+            <div><dt>Identification</dt><dd>Preliminary / unknown</dd></div>
+            <div><dt>Analytical evidence</dt><dd>Pending</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="spec">
+        <img loading="lazy" src="assets/field-photo-12.jpg" alt="Close-up specimen photograph: glossy black bubbly surface with bright highlights and olive-brown patches" />
+        <div class="spec-body">
+          <span class="spec-id">SPECIMEN OBSERVATION</span>
+          <p>An extreme close-up of a glossy black surface with smooth, rounded, bubbly forms, bright white highlights where the light catches it, and patches of olive-brown.</p>
+          <dl class="spec-meta">
+            <div><dt>Identification</dt><dd>Preliminary / unknown</dd></div>
+            <div><dt>Analytical evidence</dt><dd>Pending</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="spec">
+        <img loading="lazy" src="assets/field-photo-13.jpg" alt="Specimen photograph: rough chunk with a wrinkled black and silvery-grey surface and a tan-brown rim" />
+        <div class="spec-body">
+          <span class="spec-id">SPECIMEN OBSERVATION</span>
+          <p>A rough chunk with a wrinkled, folded-looking surface in black, silvery-grey and grey, broad bright reflective areas, and a tan-brown weathered rim along one edge. Photographed against a dark background.</p>
+          <dl class="spec-meta">
+            <div><dt>Identification</dt><dd>Preliminary / unknown</dd></div>
+            <div><dt>Analytical evidence</dt><dd>Pending</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="spec">
+        <img loading="lazy" src="assets/field-photo-14.jpg" alt="Specimen photograph: pale translucent crystalline fragment with a small brassy metallic-looking cluster at its centre" />
+        <div class="spec-body">
+          <span class="spec-id">SPECIMEN OBSERVATION</span>
+          <p>A pale, translucent white-to-cream crystalline fragment with a sugary, granular texture, carrying a small brassy, gold-toned metallic-looking cluster at its centre and a few tiny dark specks.</p>
+          <dl class="spec-meta">
+            <div><dt>Identification</dt><dd>Preliminary / unknown</dd></div>
+            <div><dt>Analytical evidence</dt><dd>Pending</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="spec">
+        <img loading="lazy" src="assets/field-photo-15.jpg" alt="Specimen photograph: glassy translucent specimen, dark inside with deep green edges and flashes of blue, violet and gold" />
+        <div class="spec-body">
+          <span class="spec-id">SPECIMEN OBSERVATION</span>
+          <p>A glassy, translucent specimen that reads almost black through its centre, with deep green edges and flashes of blue, violet and gold-yellow where the light passes through. Its smooth, curved surfaces carry fine scratch-like lines and a bright reflective sheen.</p>
+          <dl class="spec-meta">
+            <div><dt>Identification</dt><dd>Preliminary / unknown</dd></div>
+            <div><dt>Analytical evidence</dt><dd>Pending</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="spec">
+        <img loading="lazy" src="assets/field-photo-16.jpg" alt="Close-up specimen photograph: dark glassy surface with fine pale scratch-like lines and tiny blue and green sparkles" />
+        <div class="spec-body">
+          <span class="spec-id">SPECIMEN OBSERVATION</span>
+          <p>A close-up of a dark, glassy surface covered in fine pale scratch-like and webby lines, with green tones along one edge and small bright points of blue, teal and green light scattered through it. A pale yellow-green band runs across the top of the frame.</p>
+          <dl class="spec-meta">
+            <div><dt>Identification</dt><dd>Preliminary / unknown</dd></div>
+            <div><dt>Analytical evidence</dt><dd>Pending</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="spec">
+        <img loading="lazy" src="assets/field-photo-17.jpg" alt="Close-up specimen photograph: dark cracked surface with brassy gold-toned metallic-looking patches and a band of white crystal along one edge" />
+        <div class="spec-body">
+          <span class="spec-id">SPECIMEN OBSERVATION</span>
+          <p>A close-up of a dark brown-to-black surface crossed by a network of thin pale crack-lines, with bright brassy, gold-toned metallic-looking patches spread across one side and a band of translucent white crystal along the opposite edge.</p>
+          <dl class="spec-meta">
+            <div><dt>Identification</dt><dd>Preliminary / unknown</dd></div>
+            <div><dt>Analytical evidence</dt><dd>Pending</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="spec">
+        <img loading="lazy" src="assets/field-photo-18.jpg" alt="Close-up specimen photograph: large rough rock surface in rusty orange-brown and amber with dark blue-black glossy patches" />
+        <div class="spec-body">
+          <span class="spec-id">SPECIMEN OBSERVATION</span>
+          <p>A large, rough rock surface in rusty orange-brown and amber tones with dark blue-black glossy patches and a deeply fractured, uneven texture.</p>
+          <dl class="spec-meta">
+            <div><dt>Identification</dt><dd>Preliminary / unknown</dd></div>
+            <div><dt>Analytical evidence</dt><dd>Pending</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="spec">
+        <img loading="lazy" src="assets/field-photo-19.jpg" alt="Close-up specimen photograph: glassy blocky blue-green crystals in a dark granular matrix beside a pale cream translucent crystalline area" />
+        <div class="spec-body">
+          <span class="spec-id">SPECIMEN OBSERVATION</span>
+          <p>An extreme close-up of glassy, blocky blue-green crystals set in a dark, granular, sparkly matrix, beside a pale cream translucent crystalline area and a few small bright reflective flecks.</p>
+          <dl class="spec-meta">
+            <div><dt>Identification</dt><dd>Preliminary / unknown</dd></div>
+            <div><dt>Analytical evidence</dt><dd>Pending</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="spec">
+        <img loading="lazy" src="assets/field-photo-20.jpg" alt="Specimen photograph: rough angular rock, rusty orange-brown with a vivid yellow band along a central fracture, centered on a black background" />
+        <div class="spec-body">
+          <span class="spec-id">SPECIMEN OBSERVATION</span>
+          <p>A rough, angular rock, its surface rusty orange-brown with a vivid yellow band running along a central fracture and patches of dark grey and black across its faces.</p>
+          <dl class="spec-meta">
+            <div><dt>Identification</dt><dd>Preliminary / unknown</dd></div>
+            <div><dt>Analytical evidence</dt><dd>Pending</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="spec">
+        <img loading="lazy" src="assets/field-photo-21.jpg" alt="Specimen photograph: translucent green glassy mass filled with tiny bubbles and swirling internal patterns on a dark woven surface" />
+        <div class="spec-body">
+          <span class="spec-id">SPECIMEN OBSERVATION</span>
+          <p>A translucent green glassy mass filled with tiny bubbles and fine swirling internal patterns, glowing yellow-green where the light passes through its edges.</p>
+          <dl class="spec-meta">
+            <div><dt>Identification</dt><dd>Preliminary / unknown</dd></div>
+            <div><dt>Analytical evidence</dt><dd>Pending</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="spec">
+        <img loading="lazy" src="assets/field-photo-22.jpg" alt="Specimen photograph: large rough rock with a coarse granular surface in reddish-brown, grey and tan, dotted with small shiny flecks" />
+        <div class="spec-body">
+          <span class="spec-id">SPECIMEN OBSERVATION</span>
+          <p>A large, rough rock with a coarse, granular surface in reddish-brown, grey and tan, dotted with small shiny flecks across its faces.</p>
+          <dl class="spec-meta">
+            <div><dt>Identification</dt><dd>Preliminary / unknown</dd></div>
+            <div><dt>Analytical evidence</dt><dd>Pending</dd></div>
+          </dl>
+        </div>
+      </article>
+    </div>
+
+    <p style="color:var(--muted);margin-top:1.25rem">How the field work runs: tablet and phone in hand, not a notebook full of guesses. Each specimen is photographed and documented in place, with observations kept separate from interpretation — so a claim made months later in a funding pitch can be traced back to the rock, the photo, and the day it was collected.</p>
+  </div>
+</section>
+
+<!-- PIPELINE -->
+<section class="block alt" id="pipeline">
+  <div class="wrap">
+    <p class="label">HDP · Field data workflow · In development</p>
+    <h2>From outcrop to auditable record</h2>
+    <p class="intro">PRI is developing HDP to turn field notes and photographs into traceable digital records for analysis. Tap each stage to see what happens there.</p>
+
+    <div class="pipe" id="pipeSteps" role="group" aria-label="Pipeline stages"></div>
+    <div class="pipe-detail" id="pipeDetail" aria-live="polite"></div>
+
+    <p style="color:var(--muted);margin-top:1rem">HDP is <strong style="color:var(--text)">in development, not deployed</strong>. The field record and the governing protocol exist today; the connected system is what funding and partnerships are for.</p>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="block" id="projects">
+  <div class="wrap">
+    <p class="label">Projects</p>
+    <h2>The build — each project at its real stage</h2>
+    <p class="intro">Planned technology is labeled conceptual until it’s demonstrated. Filter by stage to see what’s actively in development versus still on the drawing board.</p>
+
+    <div class="filter-row" role="group" aria-label="Filter projects by stage">
+      <button class="tab" data-filter="all" aria-pressed="true">All projects</button>
+      <button class="tab" data-filter="dev" aria-pressed="false">In development</button>
+      <button class="tab" data-filter="concept" aria-pressed="false">Concept</button>
+      <span class="count" id="projCount" aria-live="polite"></span>
+    </div>
+
+    <div class="proj-grid" id="projGrid">
+      <article class="proj" data-stage="dev">
+        <h3>HDP — Field Data Workflow <span class="badge dev">In development</span></h3>
+        <p>Connects field observations and geological evidence to traceable digital records and analytical workflows — the spine that takes six years of fieldwork into a governed, auditable system.</p>
+      </article>
+      <article class="proj" data-stage="dev">
+        <h3>Geological Image Archive <span class="badge dev">In development</span></h3>
+        <p>The image archive under PRI's governing protocol: traceability and preservation first, with a hard line between documented observations and interpretations.</p>
+      </article>
+      <article class="proj" data-stage="dev">
+        <h3>Critical Minerals Dashboard v4 <span class="badge dev">In development</span></h3>
+        <p>Evidence tracking, field and assay records, and an expanded mineral catalog — with repairs, navigation, and accessibility improvements over earlier versions.</p>
+      </article>
+      <article class="proj" data-stage="concept">
+        <h3>Critical Minerals Decision Simulator <span class="badge concept">Concept</span></h3>
+        <p>Decision support for weighing exploration and funding scenarios. Its outputs are simulated and illustrative — never presented as verified discoveries.</p>
+      </article>
+      <article class="proj" data-stage="dev">
+        <h3>PhoenixRising-AI.com <span class="badge dev">In development</span></h3>
+        <p>PRI’s public brand home, carrying the same identity everywhere: charcoal and black, metallic gold, copper, crimson ember, and steel-blue.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PROTOCOL -->
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <p class="label">PRI's governing principles</p>
+    <h2>Three rules every PRI record answers to</h2>
+    <p class="intro">PRI's evidence protocol sets a governed ingestion standard for every record. These aren’t slogans — they’re the checks a record has to pass before PRI will stand behind it.</p>
+    <div class="proto-grid">
+      <div class="proto">
+        <h3>Proof before prediction</h3>
+        <p>Build demonstrable capability and a defensible evidence trail before broader claims. A record earns its interpretation; it never starts with one.</p>
+      </div>
+      <div class="proto">
+        <h3>Context is evidence — not causation</h3>
+        <p>Surrounding context can support an interpretation, but it is not automatically proof of causation. Verified facts, hypotheses, and unknowns stay clearly separated.</p>
+      </div>
+      <div class="proto">
+        <h3>No Specimen Inflation</h3>
+        <p>Duplicate detection and provenance protect the count: one specimen, one record. Counts follow the evidence in the field record.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="block" id="founder">
+  <div class="wrap two-col">
+    <div>
+      <p class="label">The founder</p>
+      <h2>Victoria Caprice Johnson — Anarkhi</h2>
+      <p style="color:var(--muted)">Founder and Principal Investigator of Phoenix Rising Infrastructure. Her domain is field prospecting and mineral exploration — six years of it, starting June 2020, long before PRI had a name, an EIN, or a SAM.gov registration. The company was formalized in 2026 on top of that field record, not the other way around.</p>
+      <p style="color:var(--muted)">She built PRI's evidence protocol out of a simple frustration: exploration claims that couldn’t be traced back to evidence. Her working rule — <em>“Proof before prediction is how I work”</em> — guides her documentation workflow. She earned an Associate of Science in Child Development and Family Relations with Honors from Mendocino College.</p>
+      <p style="color:var(--muted)">PRI is a women-owned sole proprietorship: early-stage, pre-seed, and building in the open — field evidence first, one demonstrable thing at a time.</p>
+      <div class="cta-row" style="margin-top:1.25rem">
+        <a class="btn btn-dark" href="PRI-overview.txt" download>↓ Download PRI overview</a>
+        <a class="btn btn-outline" href="#contact">Work with PRI</a>
+      </div>
+    </div>
+    <div>
+      <p class="label">Roadmap — proposed, not operational</p>
+      <h3 style="font-family:'Cinzel',serif;font-size:1.25rem;margin-bottom:.75rem">Where the funding would go</h3>
+      <ul class="roadmap">
+        <li>Business infrastructure, formalized and fundable</li>
+        <li>Digitized field records &amp; historical geological documentation</li>
+        <li>Handheld XRF / LIBS instrumentation</li>
+        <li>Spectroscopy &amp; expanded analytical capability</li>
+        <li>Mobile-laboratory capability</li>
+        <li>Rugged field computing</li>
+        <li>Satellite connectivity for remote operations</li>
+        <li>Secure geological data systems</li>
+        <li>AI-assisted research &amp; analysis</li>
+        <li>Geological &amp; AI specialists</li>
+        <li>Research, validation &amp; development partnerships</li>
+      </ul>
+      <p class="label" style="margin-top:1.5rem">Funding pathways explored</p>
+      <div class="pathways">
+        <div class="pathway">NSF SBIR<small>Concept in development</small></div>
+        <div class="pathway">DOD SBIR<small>Next batch tracked</small></div>
+        <div class="pathway">DOE SBIR / STTR<small>Fit assessed topic by topic</small></div>
+        <div class="pathway">Amber Grant<small>Explored pathway</small></div>
+        <div class="pathway">Activate Fellowship<small>Explored pathway</small></div>
+      </div>
+      <p style="color:var(--muted);font-size:.92rem;margin-top:.9rem">Explored pathways are not awards. Requested funding is never shown as awarded, and certifications that aren’t established aren’t claimed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="block alt" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <p class="label">Contact</p>
+      <h2>Talk to PRI</h2>
+      <p style="color:var(--muted)">For research and validation partnerships, funding conversations, field-evidence and data work, or press — write directly. The form opens your email app with your message addressed and ready to send.</p>
+      <p style="margin:1.25rem 0 .35rem"><strong>Email</strong><br><a href="mailto:victoriacjohnson1987@gmail.com">victoriacjohnson1987@gmail.com</a></p>
+      <div class="cta-row">
+        <button class="btn btn-outline" type="button" id="copyEmail">Copy email address</button>
+        <a class="btn btn-outline" href="PRI-overview.txt" download>↓ Overview (.txt)</a>
+      </div>
+      <p class="status" id="copyStatus" aria-live="polite"></p>
+    </div>
+    <form id="contactForm">
+      <div>
+        <label for="cf-name">Your name</label>
+        <input id="cf-name" name="name" type="text" autocomplete="name" required placeholder="Your name" />
+      </div>
+      <div>
+        <label for="cf-topic">What’s this about?</label>
+        <select id="cf-topic" name="topic">
+          <option>Partnership — research or validation</option>
+          <option>Funding conversation</option>
+          <option>Field evidence / data work</option>
+          <option>Speaking or press</option>
+          <option>Something else</option>
+        </select>
+      </div>
+      <div>
+        <label for="cf-msg">Message</label>
+        <textarea id="cf-msg" name="message" required placeholder="What are you proposing, asking, or offering?"></textarea>
+      </div>
+      <button class="btn btn-gold" type="submit" style="justify-self:start">Open in email &amp; send →</button>
+      <p class="form-note">This opens your email app addressed to victoriacjohnson1987@gmail.com with your topic as the subject — nothing is sent until you press send there.</p>
+      <p class="status ok" id="formStatus" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap cols">
+    <div>
+      <p class="display" style="color:var(--text);font-weight:700;margin:0 0 .3rem">PHOENIX RISING INFRASTRUCTURE™</p>
+      <p style="margin:0">Building America’s Critical Mineral Future.<br>Founder &amp; Principal Investigator: Victoria Caprice Johnson (Anarkhi)</p>
+    </div>
+    <div>
+      <p style="margin:0">Early-stage · Pre-seed · Women-owned sole proprietorship<br>Field prospecting since 2020 · Proof before prediction</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Minerals tabs ---------- */
+  var MINERALS = {
+    pgm: {
+      title: "Platinum Group Metals",
+      tag: "PRI’s lead focus",
+      body: "Platinum, palladium, iridium, rhodium, ruthenium, and osmium — rare, dense, and hard to substitute. PGMs sit inside catalytic converters, hydrogen fuel cells, electronics, and medical devices, and U.S. supply leans heavily on a small number of foreign sources.",
+      chips: ["Platinum", "Palladium", "Iridium", "Rhodium", "Ruthenium", "Osmium"],
+      uses: [
+        ["Why PRI cares", "High value, thin domestic supply, and real exploration interest — the combination PRI was founded on."],
+        ["PRI’s approach", "Field evidence first: documented samples and traceable records under PRI's governing protocol before any grade or discovery language is used."],
+        ["Honesty note", "Analytical discrepancies stay pending until the source records are reconciled."]
+      ]
+    },
+    ree: {
+      title: "Rare Earth Elements",
+      tag: "Magnets, motors & defense",
+      body: "The 17 rare earths power the permanent magnets in EV motors, wind turbines, precision-guided systems, and consumer electronics. Mining them is only half the problem — processing capacity is the other half, and both are concentrated outside the U.S.",
+      chips: ["Neodymium", "Dysprosium", "Terbium", "Lanthanum", "Cerium", "+ 12 more"],
+      uses: [
+        ["Why PRI cares", "No domestic REE evidence base, no domestic REE strategy. PRI’s archive and dashboard work is built to hold REE records to the same standard as PGMs."],
+        ["PRI’s approach", "Catalog and document first — the Critical Minerals Dashboard v4 expands the mineral catalog with evidence tracking per entry."],
+        ["Honesty note", "PRI documents exploration interest and evidence. It does not claim REE reserves or production."]
+      ]
+    },
+    gold: {
+      title: "Gold & Precious Metals",
+      tag: "Done rigorously this time",
+      body: "Gold, silver, and the precious-metal systems that often travel with PGM mineralization. PRI’s interest is in documenting what’s actually there with modern evidence standards, not nostalgia.",
+      chips: ["Gold", "Silver", "Precious-metal systems"],
+      uses: [
+        ["Why PRI cares", "Gold and precious metals are part of PRI’s exploration interests."],
+        ["PRI’s approach", "One specimen, one record. Counts and claims are exactly what the documentation supports."],
+        ["Honesty note", "Documented samples are not a resource estimate, and PRI never presents them as one."]
+      ]
+    },
+    critical: {
+      title: "Critical Minerals — the wider list",
+      tag: "The full U.S. critical minerals picture",
+      body: "Beyond PGMs and rare earths, the federal critical minerals list covers the inputs modern industry can’t run without — battery metals, semiconductor materials, and more. PRI’s systems are designed for the whole list, not a single commodity bet.",
+      chips: ["Full federal list", "Battery metals", "Semiconductor inputs", "Defense inputs"],
+      uses: [
+        ["Why PRI cares", "Funders and partners think in portfolios. An evidence system that only works for one mineral doesn’t scale."],
+        ["PRI’s approach", "The Decision Simulator concept weighs exploration and funding scenarios across minerals — with simulated outputs always labeled simulated."],
+        ["Honesty note", "Simulator outputs are illustrative. They are never presented as verified discoveries."]
+      ]
+    }
+  };
+
+  var panel = document.getElementById("mineralPanel");
+  function renderMineral(key){
+    var m = MINERALS[key];
+    var chips = m.chips.map(function(c){ return '<span class="chip">' + c + '</span>'; }).join("");
+    var uses = m.uses.map(function(u){ return '<li><b>' + u[0] + '</b><span style="color:var(--muted)">' + u[1] + '</span></li>'; }).join("");
+    panel.innerHTML =
+      '<div><p class="label">' + m.tag + '</p><p class="big">' + m.title + '</p>' +
+      '<p style="color:var(--muted);margin:0">' + m.body + '</p><div class="chips">' + chips + '</div></div>' +
+      '<ul class="use-list">' + uses + '</ul>';
+    document.querySelectorAll('[data-mineral]').forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-mineral") === key ? "true" : "false");
+    });
+  }
+  document.querySelectorAll('[data-mineral]').forEach(function(b){
+    b.addEventListener("click", function(){ renderMineral(b.getAttribute("data-mineral")); });
+  });
+  renderMineral("pgm");
+
+  /* ---------- Pipeline stepper ---------- */
+  var STAGES = [
+    { t: "Field observation", d: "Work starts at the outcrop: what is actually there, observed and noted before any interpretation is attached." },
+    { t: "Photo & location capture", d: "Each sample is photographed and located in place — tablet and phone workflow, not handwritten reconstruction later. The photo and the coordinates travel with the specimen from this point on." },
+    { t: "Governed ingestion", d: "Records enter under PRI's governed protocol: provenance attached, duplicates detected, and the No Specimen Inflation rule applied — one specimen, one record." },
+    { t: "Validation & reconciliation", d: "Records are checked against their sources — field notes, photos, and lab documents. Unresolved discrepancies block reuse." },
+    { t: "Analysis", d: "Validated field records in HDP will support analysis and feed into the Critical Minerals Dashboard, which is in development." },
+    { t: "Decision", d: "Exploration and funding decisions are made from the validated record — proof before prediction. Simulated scenario outputs stay labeled simulated, end to end." }
+  ];
+  var pipeEl = document.getElementById("pipeSteps");
+  var detailEl = document.getElementById("pipeDetail");
+  STAGES.forEach(function(s, i){
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "step";
+    btn.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+    btn.innerHTML = '<span class="n">STAGE ' + (i + 1) + ' / 6</span><span class="t">' + s.t + '</span>';
+    btn.addEventListener("click", function(){
+      pipeEl.querySelectorAll(".step").forEach(function(x){ x.setAttribute("aria-pressed", "false"); });
+      btn.setAttribute("aria-pressed", "true");
+      detailEl.innerHTML = "<h3>" + (i + 1) + ". " + s.t + "</h3><p>" + s.d + "</p>";
+    });
+    pipeEl.appendChild(btn);
+  });
+  detailEl.innerHTML = "<h3>1. " + STAGES[0].t + "</h3><p>" + STAGES[0].d + "</p>";
+
+  /* ---------- Project filter ---------- */
+  var projCards = Array.prototype.slice.call(document.querySelectorAll(".proj"));
+  var projCount = document.getElementById("projCount");
+  function applyFilter(f){
+    var shown = 0;
+    projCards.forEach(function(c){
+      var show = f === "all" || c.getAttribute("data-stage") === f;
+      c.hidden = !show;
+      if (show) shown++;
+    });
+    projCount.textContent = "Showing " + shown + " of " + projCards.length + " projects";
+    document.querySelectorAll('[data-filter]').forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-filter") === f ? "true" : "false");
+    });
+  }
+  document.querySelectorAll('[data-filter]').forEach(function(b){
+    b.addEventListener("click", function(){ applyFilter(b.getAttribute("data-filter")); });
+  });
+  applyFilter("all");
+
+  /* ---------- Contact: mailto compose + copy email ---------- */
+  var EMAIL = "victoriacjohnson1987@gmail.com";
+  document.getElementById("contactForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("cf-name").value.trim();
+    var topic = document.getElementById("cf-topic").value;
+    var msg = document.getElementById("cf-msg").value.trim();
+    var subject = encodeURIComponent("PRI — " + topic + (name ? " — " + name : ""));
+    var body = encodeURIComponent(msg + (name ? "\n\n— " + name : ""));
+    var link = document.createElement("a");
+    link.href = "mailto:" + EMAIL + "?subject=" + subject + "&body=" + body;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    document.getElementById("formStatus").textContent = "Your email app should open with the message ready — press send there to deliver it.";
+  });
+  document.getElementById("copyEmail").addEventListener("click", function(){
+    var st = document.getElementById("copyStatus");
+    function done(){ st.textContent = "Copied: " + EMAIL; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(EMAIL).then(done, function(){ st.textContent = EMAIL; });
+    } else { st.textContent = EMAIL; }
+  });
+})();
+</script>
+</body>
+</html>
